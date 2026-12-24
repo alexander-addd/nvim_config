@@ -1,0 +1,108 @@
+# Neovim config
+
+A small Neovim configuration that prefers built-in features over plugins.
+
+## First launch
+
+Requires Neovim 0.13+. `vim.pack` clones every plugin and Mason queues every LSP and
+formatter. Expect 1–3 minutes the first time. Useful checks while you
+wait:
+
+- `:Mason` — see install progress
+- `:checkhealth vim.pack` — confirm plugin install
+- `:checkhealth vim.lsp` — confirm LSPs are coming up
+
+Once Mason finishes, open a `.ts` / `.go` / `.lua` file and `:checkhealth
+vim.lsp` should show the matching server attached.
+
+## What's where
+
+| Path                                | What lives there                                                |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `init.lua`                          | Tiny bootstrap — loads everything below                         |
+| `lua/options.lua`                   | `vim.opt`                                                       |
+| `lua/keymaps.lua`                   | Non-leader keymaps (Ctrl+hjkl, `[d`/`]d`, `gh`/`gl`, `Y`, …)    |
+| `lua/autocmds.lua`                  | Highlight-on-yank, format-on-save, indent guides, q-to-close    |
+| `lua/completion.lua`                | Native `'autocomplete'` + LSP completion + signature help       |
+| `lua/statusline.lua`                | Native `'statusline'`                                           |
+| `lua/tabline.lua`                   | Buffer tabs on the native `'tabline'` (pin, close others/left/right) |
+| `lua/float.lua`                     | Lazygit and Yazi in a floating `:terminal`                      |
+| `lua/markdown.lua`                  | Markdown browser preview (pandoc) and raw/rendered toggle       |
+| `lua/zen.lua`                       | Zen width that follows the terminal size                        |
+| `lua/plugins/init.lua`              | Single `vim.pack.add({…})` for every plugin                     |
+| `lua/plugins/ui.lua`                | Theme, icons, Zen mode                                          |
+| `lua/plugins/picker.lua`            | `fzf-lua` defaults                                              |
+| `lua/plugins/lsp.lua`               | Mason + `vim.lsp.config` + LspAttach keymaps + diagnostic style |
+| `lua/plugins/treesitter.lua`        | `nvim-treesitter` (main) + per-buffer enable                    |
+| `lua/plugins/editing.lua`           | `mini.surround` / `mini.pairs` / `conform.nvim`                 |
+| `lua/plugins/git.lua`               | `gitsigns.nvim`                                                 |
+| `lua/plugins/files.lua`             | `mini.files`                                                    |
+| `lua/plugins/whichkey.lua`          | The whole `<leader>` tree                                       |
+| `colors/dark-modern-v2-soft.lua`    | Theme; `:Inspect` names the group under the cursor              |
+| `after/ftplugin/markdown.lua`       | Rendered view and keys of markdown buffers                      |
+| `assets/markdown.css`               | Style of the browser preview                                    |
+
+## Leader menu (Space)
+
+| Key              | Action                                                             |
+| ---------------- | ------------------------------------------------------------------ |
+| `<Space>`        | Buffers                                                            |
+| `\|` / `-`       | Vertical / horizontal split                                        |
+| `p` / `P`        | Find files / commands                                              |
+| `/`              | Find in current buffer                                             |
+| `s` / `S`        | Symbols in file / in project                                       |
+| `e` / `r`        | Explorer (mini.files): last directory / current file               |
+| `E` / `R`        | Yazi: last directory / current file                                |
+| `z`              | Zen mode                                                           |
+| `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `o` all pickers |
+| `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
+| `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
+| `j …`            | Terminal: `j` below, `o` tab, `O` right                            |
+| `g …`            | Git: `g` lazygit, `s` stage / unstage hunk, `d` discard, `p` preview |
+| `c …`            | Code: `a` action, `r` rename, `o` organize imports, `f` format     |
+| `x …`            | Errors: `j` list, `l` inline (`]d` / `[d` jump between them)       |
+| `m …`            | Markdown buffers only: `p` browser preview (Cmd+E), `r` raw markup |
+| `w …`            | Window: `w` wrap, `m` close others, `=` even sizes                 |
+
+## Code navigation
+
+| Key                   | Action                                                         |
+| --------------------- | -------------------------------------------------------------- |
+| `gd` / `gD`           | Definition / in a split                                        |
+| `gr` / `gR`           | References: picker / quickfix (`]q` `[q` to walk)              |
+| `gI` / `gt` / `gH`    | Implementation / type definition / incoming calls              |
+| `gpd` `gpr` `gpt` `gph` | Peek the same without leaving the file                     |
+| `K`                   | Hover                                                          |
+| `<C-o>` / `<C-i>`     | Back / forward (also Cmd+[ / Cmd+])                            |
+
+## Adding a language
+
+1. **Server** — add a line to `servers` in `lua/plugins/lsp.lua`: lspconfig name = Mason
+   package. Names: `:h lspconfig-all` and `:Mason`. Use `false` when the binary is not from Mason.
+2. **Settings** (optional) — `vim.lsp.config('<server>', { settings = { … } })` in the same file.
+3. **Highlighting** — add the parser to `parsers` in `lua/plugins/treesitter.lua`.
+4. **Formatter** (optional) — `formatters_by_ft` in `lua/plugins/editing.lua`; without one, the
+   server formats. Add its Mason package to `mason_packages`.
+5. `:restart`, then `:checkhealth vim.lsp`.
+
+## Built-in features worth knowing
+
+- **Multicursor** — `Q` toggles a cursor, `<C-LeftMouse>` adds one, `zq*` puts one on
+  every match of the word, visual `Q` one per line, `gQ` restores the last set.
+  `<Esc><Esc>` clears them (the default `<C-l>` moves between windows here).
+- **Directory browser** — `-` opens the parent directory (read-only).
+- **`:restart`** (`ZR`) — restarts Neovim and restores the session.
+- **`:packupdate`** / **`:packdel`** — update and remove plugins.
+- **`:Mason`**, then `U` — update language servers and formatters; they do not update themselves.
+- **`an` / `in`** in visual mode — grow / shrink the selection by syntax node.
+- **`:packadd nvim.undotree`**, then `:Undotree` — undo history.
+
+## Toggling format-on-save
+
+`<leader>cF` flips `vim.g.disable_autoformat`. Per-buffer: `:lua vim.b.disable_autoformat = true`.
+
+## Disabled by design
+
+- **AI plugin** — run Claude / Codex from a terminal split (`<leader>jj`).
+- **Tests and debugging** — done outside Neovim.
+- **Snippet collections** — completion offers LSP items, or buffer words without an LSP. File paths: `<C-x><C-f>`.
