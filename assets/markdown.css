@@ -1,0 +1,18 @@
+/* Browser preview of markdown, in the colours of dark-modern-v2-soft */
+html { background: #1E1F20; color: #CCCCCC; color-scheme: dark; }
+body { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; font: 16px/1.6 -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, h4 { color: #EDEDED; line-height: 1.25; margin: 1.6em 0 0.6em; }
+h1, h2 { padding-bottom: 0.3em; border-bottom: 1px solid #333536; }
+a { color: #48A0C7; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+hr { border: 0; border-top: 1px solid #333536; margin: 2em 0; }
+code { background: #2C2D2E; padding: 0.15em 0.4em; border-radius: 4px; font: 0.88em/1.5 "JetBrains Mono", Menlo, monospace; }
+pre, div.sourceCode { background: #191A1B; border-radius: 6px; }
+pre { padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #8C8C8C; border-left: 4px solid #333536; }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid #333536; padding: 6px 13px; }
+th { background: #242526; }
+ul.task-list { list-style: none; padding-left: 1.2em; }
