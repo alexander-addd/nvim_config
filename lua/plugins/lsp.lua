@@ -132,24 +132,34 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.keymap.set('n', lhs, rhs, { buf = buf, desc = desc })
     end
 
+    -- The picker's window would close an open peek, so inside one the same key
+    -- shows the result there.
+    local function peek_or(method, picker)
+      return function()
+        local glance = require('glance')
+        if glance.is_open() then glance.open(method) else picker() end
+      end
+    end
+
     -- K (hover) is a built-in default. One result: jump. Several: pick from a list.
-    m('gd', fzf.lsp_definitions,                             'Go to definition')
+    m('gd', peek_or('definitions', fzf.lsp_definitions),     'Go to definition')
     m('gD', function() fzf.lsp_definitions({ jump1_action = fzf.actions.file_vsplit }) end, 'Open definition aside')
-    m('gr', fzf.lsp_references,                              'References')
+    m('gr', peek_or('references', fzf.lsp_references),       'References')
     m('gR', function() vim.lsp.buf.references() end,         'References → quickfix (]q / [q)')
-    m('gI', fzf.lsp_implementations,                         'Implementation')
-    m('gt', fzf.lsp_typedefs,                                'Type definition')
+    m('gI', peek_or('implementations', fzf.lsp_implementations), 'Implementation')
+    m('gt', peek_or('type_definitions', fzf.lsp_typedefs),   'Type definition')
     m('gH', fzf.lsp_incoming_calls,                          'Incoming call hierarchy')
     m('gs', function()
       vim.cmd.startinsert()
       vim.schedule(vim.lsp.completion.get)
     end, 'Trigger suggestions')
 
-    -- Peek: always the picker with its preview, even for a single result
-    m('gpd', function() fzf.lsp_definitions({ jump1 = false }) end, 'Peek definition')
-    m('gpr', function() fzf.lsp_references({ jump1 = false }) end,  'Peek references')
-    m('gpt', function() fzf.lsp_typedefs({ jump1 = false }) end,    'Peek type definition')
-    m('gph', fzf.lsp_incoming_calls,                                'Peek call hierarchy')
+    -- Peek: inside the current window, even for a single result (lua/plugins/peek.lua)
+    m('gpd', '<cmd>Glance definitions<cr>',                  'Peek definition')
+    m('gpr', '<cmd>Glance references<cr>',                   'Peek references')
+    m('gpt', '<cmd>Glance type_definitions<cr>',             'Peek type definition')
+    m('gpi', '<cmd>Glance implementations<cr>',              'Peek implementation')
+    m('gph', fzf.lsp_incoming_calls,                         'Peek call hierarchy')
 
     -- Inlay hints intentionally NOT enabled — they clutter `require(name: ...)`
     -- calls and array literals (`[01]`, `[02]`, …) in Lua. Re-enable with

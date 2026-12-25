@@ -36,6 +36,7 @@ vim.pack.add({
 	-- nvim-lspconfig is shipped *only* for its per-server defaults
 	-- (filetypes / cmd / root_dir) in lsp/*.lua that vim.lsp.enable consumes.
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
+	{ src = "https://github.com/DNLHC/glance.nvim" },
 
 	-- ── Treesitter (parsers + queries; the engine is built in) ───────────────
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
@@ -57,11 +58,13 @@ vim.pack.add({
 -- ui:        theme first so colours apply asap
 -- picker:    before lsp/whichkey, they reference fzf-lua
 -- lsp:       sets up mason; treesitter then hooks into the same registry
+-- peek:      the gp* keys in lsp open it
 -- completion: after editing, its <CR> mapping wraps the one from mini.pairs
 -- whichkey:  last; references everything above
 require("plugins.ui")
 require("plugins.picker")
 require("plugins.lsp")
+require("plugins.peek")
 require("plugins.treesitter")
 require("plugins.editing")
 require("completion")

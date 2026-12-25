@@ -33,6 +33,7 @@ vim.lsp` should show the matching server attached.
 | `lua/plugins/ui.lua`                | Theme, icons, Zen mode                                          |
 | `lua/plugins/picker.lua`            | `fzf-lua` defaults                                              |
 | `lua/plugins/lsp.lua`               | Mason + `vim.lsp.config` + LspAttach keymaps + diagnostic style |
+| `lua/plugins/peek.lua`              | `glance.nvim`: peek window for LSP locations                    |
 | `lua/plugins/treesitter.lua`        | `nvim-treesitter` (main) + per-buffer enable                    |
 | `lua/plugins/editing.lua`           | `mini.surround` / `mini.pairs` / `conform.nvim`                 |
 | `lua/plugins/git.lua`               | `gitsigns.nvim`                                                 |
@@ -71,7 +72,8 @@ vim.lsp` should show the matching server attached.
 | `gd` / `gD`           | Definition / in a split                                        |
 | `gr` / `gR`           | References: picker / quickfix (`]q` `[q` to walk)              |
 | `gI` / `gt` / `gH`    | Implementation / type definition / incoming calls              |
-| `gpd` `gpr` `gpt` `gph` | Peek the same without leaving the file                     |
+| `gpd` `gpr` `gpt` `gpi` | Peek inside the window, grouped by file (glance.nvim). List: `J` / `K` next / previous file, `<Tab>` / `<S-Tab>` next / previous result, `l` / `h` unfold / fold. `<C-l>` list ↔ code, `<CR>` open, `q` close. `gd` `gr` `gt` `gI` in the code show their result in the same peek |
+| `gph`                 | Peek incoming calls (picker)                                   |
 | `<C-l>` in any picker | Move into the preview: `<C-l>` back to the list, `<CR>` open the file at the cursor, `q` close |
 | `K`                   | Hover                                                          |
 | `<C-o>` / `<C-i>`     | Back / forward (also Cmd+[ / Cmd+])                            |
