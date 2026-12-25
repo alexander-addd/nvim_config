@@ -72,6 +72,7 @@ vim.lsp` should show the matching server attached.
 | `gr` / `gR`           | References: picker / quickfix (`]q` `[q` to walk)              |
 | `gI` / `gt` / `gH`    | Implementation / type definition / incoming calls              |
 | `gpd` `gpr` `gpt` `gph` | Peek the same without leaving the file                     |
+| `<C-l>` in any picker | Move into the preview: `<C-l>` back to the list, `<CR>` open the file at the cursor, `q` close |
 | `K`                   | Hover                                                          |
 | `<C-o>` / `<C-i>`     | Back / forward (also Cmd+[ / Cmd+])                            |
 
