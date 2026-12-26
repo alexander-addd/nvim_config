@@ -23,7 +23,7 @@ require('mini.files').setup({
   },
   options = {
     use_as_default_explorer = false,
-    permanent_delete        = false,           -- to ~/.local/share/nvim/mini.files/trash
+    permanent_delete        = false,           -- see MiniFilesActionDelete below
   },
   windows = { preview = true, width_focus = 30, width_preview = 50 },
 })
@@ -42,6 +42,17 @@ vim.api.nvim_create_autocmd('User', {
       buffer   = buf,
       callback = function() require('mini.files').synchronize() end,
     })
+  end,
+})
+-- mini.files has only its own trash directory, which is never emptied and keeps
+-- one file per name. Everything put there goes on to the macOS Trash at once.
+vim.api.nvim_create_autocmd('User', {
+  pattern  = 'MiniFilesActionDelete',
+  callback = function(args)
+    local result = vim.system({ 'trash', args.data.to }):wait()
+    if result.code ~= 0 then
+      vim.notify('Left in ' .. args.data.to .. ': ' .. result.stderr, vim.log.levels.ERROR)
+    end
   end,
 })
 -- Listing a directory is not an edit: without this :qa would ask to save it.

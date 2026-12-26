@@ -16,28 +16,11 @@ wk.setup({
 })
 
 -- ─── helpers ────────────────────────────────────────────────────────────────
-local trash = vim.fn.stdpath("data") .. "/mini.files/trash"
-local before_trash
-
 -- Reopens the last visited directory with its cursor and expanded folders;
 -- cwd on the first call, when get_latest_path() is nil.
 local function explorer()
   local mf = require("mini.files")
-  local path = mf.get_latest_path()
-  mf.open(path == trash and before_trash or path)
-end
-
--- <leader>e still returns to the directory visited before the trash.
-local function explorer_trash()
-  if vim.fn.isdirectory(trash) == 0 then
-    return vim.notify("Trash is empty")
-  end
-  local mf = require("mini.files")
-  local path = mf.get_latest_path()
-  if path ~= trash then
-    before_trash = path or vim.fn.getcwd()
-  end
-  mf.open(trash, false)
+  mf.open(mf.get_latest_path())
 end
 
 local function explorer_reveal()
@@ -79,12 +62,24 @@ local function rename_file()
   end)
 end
 
+-- To the macOS Trash, like the explorer (lua/plugins/files.lua) and yazi.
 local function delete_file()
   local path = vim.api.nvim_buf_get_name(0)
-  if vim.fn.confirm("Delete " .. path .. "?", "&Yes\n&No", 2) == 1 then
-    vim.fn.delete(path)
-    vim.cmd("bdelete!")
+  if vim.fn.filereadable(path) == 0 then
+    return vim.notify("Not a file on disk")
   end
+  if vim.fn.confirm("Move " .. path .. " to trash?", "&Yes\n&No", 2) ~= 1 then
+    return
+  end
+  local result = vim.system({ "trash", path }):wait()
+  if result.code ~= 0 then
+    return vim.notify("Could not move to trash: " .. result.stderr, vim.log.levels.ERROR)
+  end
+  vim.cmd("bdelete!")
+end
+
+local function open_trash()
+  vim.ui.open(vim.fn.expand("~/.Trash"))
 end
 
 local function copy_relative_path()
@@ -198,9 +193,9 @@ wk.add({
   { "<leader>F",  group = "File" },
   { "<leader>Fn", new_file,                     desc = "New file" },
   { "<leader>Fr", rename_file,                  desc = "Rename / move file" },
-  { "<leader>Fd", delete_file,                  desc = "Delete file" },
+  { "<leader>Fd", delete_file,                  desc = "Delete file (to trash)" },
   { "<leader>Fc", copy_relative_path,           desc = "Copy relative path" },
-  { "<leader>Ft", explorer_trash,               desc = "Trash (files deleted in the explorer)" },
+  { "<leader>Ft", open_trash,                   desc = "Open trash in Finder" },
 
   -- ── j  Terminal ───────────────────────────────────────────────────────
   { "<leader>j",  group = "Terminal" },
