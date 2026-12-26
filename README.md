@@ -22,7 +22,7 @@ vim.lsp` should show the matching server attached.
 | `init.lua`                          | Tiny bootstrap — loads everything below                         |
 | `lua/options.lua`                   | `vim.opt`                                                       |
 | `lua/keymaps.lua`                   | Non-leader keymaps (Ctrl+hjkl, `[d`/`]d`, `gh`/`gl`, `Y`, …)    |
-| `lua/autocmds.lua`                  | Highlight-on-yank, format-on-save, indent guides, q-to-close    |
+| `lua/autocmds.lua`                  | Highlight-on-yank, format-on-save, indent guides, `:` suggestions |
 | `lua/completion.lua`                | Native `'autocomplete'` + LSP completion + signature help       |
 | `lua/statusline.lua`                | Native `'statusline'`                                           |
 | `lua/tabline.lua`                   | Buffer tabs on the native `'tabline'` (pin, close others/left/right) |
@@ -123,6 +123,8 @@ without a file. Sessions are in `~/.local/state/nvim/sessions`.
   every match of the word, visual `Q` one per line, `gQ` restores the last set.
   `<Esc><Esc>` clears them (the default `<C-l>` moves between windows here).
 - **Directory browser** — `-` opens the parent directory (read-only).
+- **`:` suggestions** — the menu opens while typing: `<Tab>` / `<S-Tab>` pick, `<C-e>` closes it,
+  `<Up>` / `<Down>` stay on the history. After `:!` only `<Tab>` opens it.
 - **`:restart`** (`ZR`) — restarts Neovim and restores the session.
 - **`:packupdate`** / **`:packdel`** — update and remove plugins.
 - **`:Mason`**, then `U` — update language servers and formatters; they do not update themselves.

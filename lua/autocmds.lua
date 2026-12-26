@@ -72,6 +72,24 @@ vim.api.nvim_create_autocmd('BufWritePre', {
   end,
 })
 
+-- ─── Command-line suggestions while typing (:h cmdline-autocompletion) ──────
+-- Nothing is selected until <Tab>, so <CR> runs exactly what was typed.
+vim.opt.wildmode = { 'noselect:lastused', 'full' }
+vim.api.nvim_create_autocmd('CmdlineChanged', {
+  group    = group('cmdline-suggestions'),
+  pattern  = ':',
+  callback = function()
+    -- `:!` would search the whole $PATH on every key; <Tab> still works there
+    if not vim.fn.getcmdline():find('^%s*!') then vim.fn.wildtrigger() end
+  end,
+})
+-- <Up> / <Down> stay on the command history while the menu is open
+for _, key in ipairs({ '<Up>', '<Down>' }) do
+  vim.keymap.set('c', key, function()
+    return vim.fn.wildmenumode() == 1 and '<C-e>' .. key or key
+  end, { expr = true, desc = 'Command history' })
+end
+
 -- ─── Directory listings stay out of the buffer tabs ─────────────────────────
 vim.api.nvim_create_autocmd('User', {
   group    = group('unlist-directories'),
