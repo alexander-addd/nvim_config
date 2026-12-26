@@ -26,7 +26,8 @@ vim.lsp` should show the matching server attached.
 | `lua/completion.lua`                | Native `'autocomplete'` + LSP completion + signature help       |
 | `lua/statusline.lua`                | Native `'statusline'`                                           |
 | `lua/tabline.lua`                   | Buffer tabs on the native `'tabline'` (pin, close others/left/right) |
-| `lua/float.lua`                     | Lazygit and Yazi in a floating `:terminal`                      |
+| `lua/changes.lua`                   | Changed files in quickfix, before / after of the current file   |
+| `lua/float.lua`                     | Lazygit, Yazi and git difftool in a floating `:terminal`        |
 | `lua/markdown.lua`                  | Markdown browser preview (pandoc) and raw/rendered toggle       |
 | `lua/zen.lua`                       | Zen width that follows the terminal size                        |
 | `lua/plugins/init.lua`              | Single `vim.pack.add({…})` for every plugin                     |
@@ -59,7 +60,7 @@ vim.lsp` should show the matching server attached.
 | `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
 | `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
 | `j …`            | Terminal: `j` below, `o` tab, `O` right                            |
-| `g …`            | Git: `g` lazygit, `s` stage / unstage hunk, `d` discard, `p` preview |
+| `g …`            | Git: `g` lazygit, `r` review changes, `q` changed files in quickfix (`Q` every hunk), `C` diff file, `c` commits, `h` file history, `a` blame file, `s` stage / unstage hunk, `d` discard, `p` preview |
 | `c …`            | Code: `a` action, `r` rename, `o` organize imports, `f` format     |
 | `x …`            | Errors: `j` list, `l` inline (`]d` / `[d` jump between them)       |
 | `m …`            | Markdown buffers only: `p` browser preview (Cmd+E), `r` raw markup |
@@ -77,6 +78,26 @@ vim.lsp` should show the matching server attached.
 | `<C-l>` in any picker | Move into the preview: `<C-l>` back to the list, `<CR>` open the file at the cursor, `q` close |
 | `K`                   | Hover                                                          |
 | `<C-o>` / `<C-i>`     | Back / forward (also Cmd+[ / Cmd+])                            |
+
+## Reviewing changes
+
+**In the editor.** `<leader>gq` lists the changed files in quickfix, new ones included.
+`]q` / `[q` go through the files, `]c` / `[c` through the changes, `<leader>gp` shows the old
+lines, `<leader>gC` toggles the old version of the whole file next to it.
+
+**In a separate window.** `<leader>gr` shows every changed file before / after; `<CR>` on a commit in `<leader>gc`
+shows that commit the same way. `]q` / `[q` switch files, `]c` / `[c` changes, `:qa` closes.
+`<C-\>` hides the window and shows it again; it works for lazygit and yazi too.
+Save edits before hiding a review: quitting Neovim also ends hidden programs, without asking.
+Untracked files are not included; lazygit (`<leader>gg`) lists them.
+
+It is `git difftool -d` with the built-in `nvim.difftool`, so it also works from a terminal
+(`git difftool -d main`). It needs this once per machine:
+
+```sh
+git config --global diff.tool nvim
+git config --global difftool.nvim.cmd 'nvim -c "packadd nvim.difftool" -c "DiffTool $LOCAL $REMOTE"'
+```
 
 ## Adding a language
 

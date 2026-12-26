@@ -65,6 +65,17 @@ fzf.setup({
     }, ' '),
   },
 
+  git = {
+    commits = {
+      actions = {
+        -- the default is `git checkout` of the commit
+        ['enter'] = function(selected)
+          if selected[1] then require('float').review(selected[1]:match('%x+')) end
+        end,
+      },
+    },
+  },
+
   winopts = {
     height  = 0.85,
     width   = 0.85,

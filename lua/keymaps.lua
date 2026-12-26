@@ -77,6 +77,9 @@ map('n', '<C-l>', navigate('l', 'Right'), { desc = 'Window right' })
 -- ─── Terminal escape ────────────────────────────────────────────────────────
 map('t', '<Esc><Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
 
+-- ─── Floating programs: lazygit, yazi, git review ───────────────────────────
+map('n', [[<C-\>]], function() require('float').toggle() end, { desc = 'Hide / show the floating program' })
+
 -- ─── Toggle Zen / centred buffer (also <leader>z) ─────────────────────────
 -- Routed through lua/zen.lua so the width auto-scales to terminal columns
 -- (handy when moving the terminal between monitors).

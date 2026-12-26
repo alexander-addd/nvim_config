@@ -199,12 +199,41 @@ wk.add({
 		end,
 		desc = "Blame popup",
 	},
-	{ "<leader>gc", fzf.git_commits, desc = "Commits" },
-	{ "<leader>gC", gs.diffthis, desc = "Diff file" },
+	{ "<leader>ga", gs.blame, desc = "Blame file (annotate)" },
+	{
+		"<leader>gr",
+		function()
+			float.review()
+		end,
+		desc = "Review changes (before / after)",
+	},
+	{
+		"<leader>gq",
+		function()
+			require("changes").open()
+		end,
+		desc = "Changed files in quickfix",
+	},
+	{
+		"<leader>gQ",
+		function()
+			gs.setqflist("all")
+		end,
+		desc = "Every hunk in quickfix",
+	},
+	{ "<leader>gc", fzf.git_commits, desc = "Commits (Enter: before / after)" },
+	{ "<leader>gh", fzf.git_bcommits, desc = "File history" },
+	{
+		"<leader>gC",
+		function()
+			require("changes").diff()
+		end,
+		desc = "Diff file (toggle)",
+	},
 	{
 		"<leader>gP",
 		function()
-			gs.diffthis("~")
+			require("changes").diff("~")
 		end,
 		desc = "Diff file with previous commit",
 	},
