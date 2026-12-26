@@ -65,6 +65,8 @@ fzf.setup({
     }, ' '),
   },
 
+  oldfiles = { include_current_session = true },   -- also files closed a moment ago
+
   git = {
     commits = {
       actions = {

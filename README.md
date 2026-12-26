@@ -27,6 +27,7 @@ vim.lsp` should show the matching server attached.
 | `lua/statusline.lua`                | Native `'statusline'`                                           |
 | `lua/tabline.lua`                   | Buffer tabs on the native `'tabline'` (pin, close others/left/right) |
 | `lua/changes.lua`                   | Changed files in quickfix, before / after of the current file   |
+| `lua/session.lua`                   | Open buffers come back on the next `nvim` in the same directory |
 | `lua/float.lua`                     | Shell, lazygit, Yazi and git difftool in a floating `:terminal` |
 | `lua/markdown.lua`                  | Markdown browser preview (pandoc) and raw/rendered toggle       |
 | `lua/zen.lua`                       | Zen width that follows the terminal size                        |
@@ -99,6 +100,12 @@ It is `git difftool -d` with the built-in `nvim.difftool`, so it also works from
 git config --global diff.tool nvim
 git config --global difftool.nvim.cmd 'nvim -c "packadd nvim.difftool" -c "DiffTool $LOCAL $REMOTE"'
 ```
+
+## Sessions
+
+Plain `nvim` reopens the buffers, splits and tabs that were open in that directory.
+`nvim <file>` starts clean and leaves the saved session alone. `nvim +enew` starts clean
+without a file. Sessions are in `~/.local/state/nvim/sessions`.
 
 ## Adding a language
 
