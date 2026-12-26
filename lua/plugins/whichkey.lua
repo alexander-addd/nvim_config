@@ -137,6 +137,15 @@ wk.add({
 		end,
 		desc = "Resume last search",
 	},
+	{
+		"<leader>ff",
+		function()
+			local utils = require("fzf-lua.utils")
+			fzf.live_grep({ search = utils.rg_escape(utils.get_visual_selection()), no_esc = true })
+		end,
+		mode = "x",
+		desc = "Find the selection in files",
+	},
 	{ "<leader>fr", fzf.oldfiles, desc = "Recent files" },
 	{ "<leader>fo", fzf.builtin, desc = "All pickers" },
 

@@ -55,7 +55,7 @@ vim.lsp` should show the matching server attached.
 | `e` / `r`        | Explorer (mini.files): last directory / current file               |
 | `E` / `R`        | Yazi: last directory / current file                                |
 | `z`              | Zen mode                                                           |
-| `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `o` all pickers |
+| `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `o` all pickers. In visual mode `f` searches the selection |
 | `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
 | `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
 | `j …`            | Terminal: `j` below, `o` tab, `O` right                            |
