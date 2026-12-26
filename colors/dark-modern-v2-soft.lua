@@ -13,7 +13,7 @@ local c = {
   -- interface
   bg       = '#1E1F20',  -- editor background
   panel    = '#191A1B',  -- statusline, inactive tabs
-  widget   = '#202122',  -- floats, completion menu
+  widget   = '#141516',  -- floats, peek, completion menu
   line     = '#242526',  -- cursor line
   border   = '#2A2B2C',
   fg       = '#CCCCCC',  -- text
@@ -261,16 +261,28 @@ local groups = {
   GitSignsCurrentLineBlame = { fg = c.muted },
   MiniFilesCursorLine = { bg = c.teal },
   MiniFilesTitleFocused = { fg = '#EDEDED', bg = c.widget, bold = true },
+
+  FzfLuaNormal       = { link = 'NormalFloat' },
+  FzfLuaBorder       = { link = 'FloatBorder' },
+
+  GlancePreviewNormal       = { bg = c.widget },
+  GlancePreviewSignColumn   = { bg = c.widget },
+  GlancePreviewFoldColumn   = { bg = c.widget },
+  GlancePreviewEndOfBuffer  = { fg = c.widget, bg = c.widget },
+  GlancePreviewCursorLine   = { bg = c.line },
+  GlancePreviewBorderBottom = { link = 'FloatBorder' },
+  GlanceListNormal          = { fg = c.fg, bg = c.widget },
+  GlanceListEndOfBuffer     = { fg = c.widget, bg = c.widget },
+  GlanceListCursorLine      = { bg = c.line },
+  GlanceListBorderBottom    = { link = 'FloatBorder' },
+  GlanceWinBarFilename      = { fg = c.fg, bg = c.border },
+  GlanceWinBarFilepath      = { fg = c.muted, bg = c.border },
+  GlanceWinBarTitle         = { fg = c.fg, bg = c.border },
+  GlanceBorderTop           = { fg = dim, bg = c.border },
 }
 
 for name, hl in pairs(groups) do
   vim.api.nvim_set_hl(0, name, hl)
 end
 
--- ─── :terminal palette  (terminal.ansi*) ────────────────────────────────────
-for i, color in ipairs({
-  '#101116', '#FF5680', '#00FF9C', '#FFFC58', '#00B0FF', '#D57BFF', '#76C1FF', '#C7C7C7',
-  '#686868', '#FF6E67', '#5FFA68', '#FFFC67', '#6871FF', '#D682EC', '#60FDFF', '#FFFFFF',
-}) do
-  vim.g['terminal_color_' .. (i - 1)] = color
-end
+-- No vim.g.terminal_color_*: programs in :terminal get the host terminal's palette.

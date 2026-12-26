@@ -20,6 +20,20 @@ end
 -- Running programs, the last shown one at the end: { name, cwd, buf, win }
 local floats = {}
 
+-- The palette already comes from the host terminal (the colorscheme sets no
+-- terminal_color_*), but its default text and background have to be asked for.
+local colors, border = {}, nil
+vim.api.nvim_create_autocmd('TermResponse', {
+  group    = vim.api.nvim_create_augroup('user-float-colors', { clear = true }),
+  callback = function(ev)
+    local code, r, g, b = ev.data.sequence:match('^\27%](1[01]);rgba?:(%x%x)%x*/(%x%x)%x*/(%x%x)')
+    if not code then return end
+    colors[code == '10' and 'fg' or 'bg'] = '#' .. r .. g .. b
+    vim.api.nvim_set_hl(0, 'TerminalFloat', colors)
+    vim.api.nvim_set_hl(0, 'TerminalFloatBorder', { fg = border, bg = colors.bg })
+  end,
+})
+
 local function is_visible(float) return float.win and vim.api.nvim_win_is_valid(float.win) end
 
 local function show(float)
@@ -27,10 +41,14 @@ local function show(float)
     if other == float then table.remove(floats, i) break end
   end
   table.insert(floats, float)
+  -- read before opening: inside the float 'winhighlight' replaces this group
+  border = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false }).fg
   float.win = vim.api.nvim_open_win(float.buf, true, layout())
   -- The program draws the whole window: scroll margins would shift its screen.
   vim.wo[float.win][0].scrolloff     = 0
   vim.wo[float.win][0].sidescrolloff = 0
+  vim.wo[float.win][0].winhighlight  = 'NormalFloat:TerminalFloat,FloatBorder:TerminalFloatBorder'
+  vim.api.nvim_ui_send('\27]10;?\27\\\27]11;?\27\\')      -- every time: the theme may have changed
   vim.fn.winrestview({ leftcol = 0 })
 end
 
