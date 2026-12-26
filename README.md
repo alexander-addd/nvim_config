@@ -27,7 +27,7 @@ vim.lsp` should show the matching server attached.
 | `lua/statusline.lua`                | Native `'statusline'`                                           |
 | `lua/tabline.lua`                   | Buffer tabs on the native `'tabline'` (pin, close others/left/right) |
 | `lua/changes.lua`                   | Changed files in quickfix, before / after of the current file   |
-| `lua/float.lua`                     | Lazygit, Yazi and git difftool in a floating `:terminal`        |
+| `lua/float.lua`                     | Shell, lazygit, Yazi and git difftool in a floating `:terminal` |
 | `lua/markdown.lua`                  | Markdown browser preview (pandoc) and raw/rendered toggle       |
 | `lua/zen.lua`                       | Zen width that follows the terminal size                        |
 | `lua/plugins/init.lua`              | Single `vim.pack.add({…})` for every plugin                     |
@@ -56,10 +56,10 @@ vim.lsp` should show the matching server attached.
 | `e` / `r`        | Explorer (mini.files): last directory / current file               |
 | `E` / `R`        | Yazi: last directory / current file                                |
 | `z`              | Zen mode                                                           |
-| `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `o` all pickers. In visual mode `f` searches the selection |
+| `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `q` quickfix lists, `h` help, `o` all pickers. In visual mode `f` searches the selection |
 | `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
 | `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
-| `j …`            | Terminal: `j` below, `o` tab, `O` right, `l` list of running floats |
+| `j …`            | Terminal: `j` floating terminal (`<C-\>` hides and shows it), `l` list of running floats |
 | `g …`            | Git: `g` lazygit, `r` review changes, `q` changed files in quickfix (`Q` every hunk), `C` diff file, `c` commits, `h` file history, `a` blame file, `s` stage / unstage hunk, `d` discard, `p` preview |
 | `c …`            | Code: `a` action, `r` rename, `o` organize imports, `f` format     |
 | `x …`            | Errors: `j` list, `l` inline (`]d` / `[d` jump between them)       |
@@ -128,6 +128,6 @@ git config --global difftool.nvim.cmd 'nvim -c "packadd nvim.difftool" -c "DiffT
 
 ## Disabled by design
 
-- **AI plugin** — run Claude / Codex from a terminal split (`<leader>jj`).
+- **AI plugin** — run Claude / Codex from the floating terminal (`<leader>jj`).
 - **Tests and debugging** — done outside Neovim.
 - **Snippet collections** — completion offers LSP items, or buffer words without an LSP. File paths: `<C-x><C-f>`.

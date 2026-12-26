@@ -1,5 +1,5 @@
 -- ============================================================================
---  Terminal programs in a floating window: lazygit, yazi and git difftool.
+--  Programs in a floating terminal: a shell, lazygit, yazi and git difftool.
 -- ============================================================================
 
 local M = {}
@@ -89,8 +89,9 @@ function M.open(name, cmd, opts, on_exit)
   vim.bo[buf].bufhidden = 'hide'
   show(float)
 
-  -- The program needs <Esc> itself, so skip the global <Esc><Esc> mapping.
-  vim.keymap.set('t', '<Esc>', '<Esc>', { buf = buf, nowait = true })
+  -- The program needs <Esc> itself, so skip the global <Esc><Esc> mapping. The
+  -- shell keeps it: normal mode is the way to scroll and copy its output.
+  if name ~= 'terminal' then vim.keymap.set('t', '<Esc>', '<Esc>', { buf = buf, nowait = true }) end
   vim.keymap.set('t', '<C-\\>', M.toggle, { buf = buf, nowait = true, desc = 'Hide the float' })
   local resize = vim.api.nvim_create_autocmd('VimResized', {
     callback = function()
@@ -111,6 +112,11 @@ function M.open(name, cmd, opts, on_exit)
       if on_exit then on_exit() end
     end,
   }))
+end
+
+-- One shell per global working directory, whatever :lcd or :bcd the buffer has.
+function M.terminal()
+  M.open('terminal', { vim.o.shell }, { cwd = vim.fn.getcwd(-1, -1) })
 end
 
 function M.lazygit()

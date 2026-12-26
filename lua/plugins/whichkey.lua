@@ -147,6 +147,8 @@ wk.add({
 		desc = "Find the selection in files",
 	},
 	{ "<leader>fr", fzf.oldfiles, desc = "Recent files" },
+	{ "<leader>fq", fzf.quickfix_stack, desc = "Quickfix lists" },
+	{ "<leader>fh", fzf.helptags, desc = "Help" },
 	{ "<leader>fo", fzf.builtin, desc = "All pickers" },
 
 	-- ── b  Buffers ────────────────────────────────────────────────────────
@@ -184,10 +186,8 @@ wk.add({
 
 	-- ── j  Terminal ───────────────────────────────────────────────────────
 	{ "<leader>j", group = "Terminal" },
-	{ "<leader>jj", "<cmd>belowright 15split | terminal<cr>", desc = "Terminal below" },
-	{ "<leader>jo", "<cmd>tabnew | terminal<cr>", desc = "Terminal in a tab" },
-	{ "<leader>jO", "<cmd>vsplit | terminal<cr>", desc = "Terminal on the right" },
-	{ "<leader>jl", float.list, desc = "Running floats (lazygit, yazi, review)" },
+	{ "<leader>jj", float.terminal, desc = "Floating terminal" },
+	{ "<leader>jl", float.list, desc = "Running floats" },
 
 	-- ── g  Git ────────────────────────────────────────────────────────────
 	{ "<leader>g", group = "Git" },
