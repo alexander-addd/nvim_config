@@ -16,11 +16,28 @@ wk.setup({
 })
 
 -- ─── helpers ────────────────────────────────────────────────────────────────
+local trash = vim.fn.stdpath("data") .. "/mini.files/trash"
+local before_trash
+
 -- Reopens the last visited directory with its cursor and expanded folders;
 -- cwd on the first call, when get_latest_path() is nil.
 local function explorer()
   local mf = require("mini.files")
-  mf.open(mf.get_latest_path())
+  local path = mf.get_latest_path()
+  mf.open(path == trash and before_trash or path)
+end
+
+-- <leader>e still returns to the directory visited before the trash.
+local function explorer_trash()
+  if vim.fn.isdirectory(trash) == 0 then
+    return vim.notify("Trash is empty")
+  end
+  local mf = require("mini.files")
+  local path = mf.get_latest_path()
+  if path ~= trash then
+    before_trash = path or vim.fn.getcwd()
+  end
+  mf.open(trash, false)
 end
 
 local function explorer_reveal()
@@ -183,6 +200,7 @@ wk.add({
   { "<leader>Fr", rename_file,                  desc = "Rename / move file" },
   { "<leader>Fd", delete_file,                  desc = "Delete file" },
   { "<leader>Fc", copy_relative_path,           desc = "Copy relative path" },
+  { "<leader>Ft", explorer_trash,               desc = "Trash (files deleted in the explorer)" },
 
   -- ── j  Terminal ───────────────────────────────────────────────────────
   { "<leader>j",  group = "Terminal" },
