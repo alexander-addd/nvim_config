@@ -19,8 +19,8 @@ local function map(lhs, rhs, desc, opts)
 end
 
 -- <Down>/<Up> move the selection without inserting its text.
-map('<C-n>', function() return vim.fn.pumvisible() == 1 and '<Down>' or '<C-n>' end, 'Next suggestion', { expr = true })
-map('<C-p>', function() return vim.fn.pumvisible() == 1 and '<Up>' or '<C-p>' end, 'Previous suggestion', { expr = true })
+map('<C-n>', function() return vim.fn.pumvisible() == 1 and '<Down>' or '<C-n>' end, 'Next suggestion',     { expr = true })
+map('<C-p>', function() return vim.fn.pumvisible() == 1 and '<Up>' or '<C-p>' end,   'Previous suggestion', { expr = true })
 
 -- mini.pairs owns <CR> otherwise (it splits `{|}` over three lines).
 map('<CR>', function()

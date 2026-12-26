@@ -50,7 +50,7 @@ function M.open()
       filename = vim.fs.joinpath(root, path),
       lnum     = stat and stat.line or 1,
       text     = status == '??' and 'new' or deleted and 'deleted'
-        or vim.trim(status) .. (stat and (' +%d -%d'):format(stat.added, stat.removed) or ''),
+          or vim.trim(status) .. (stat and (' +%d -%d'):format(stat.added, stat.removed) or ''),
       valid    = deleted and 0 or 1,           -- ]q skips it: there is nothing to open
     }
     i = i + 1

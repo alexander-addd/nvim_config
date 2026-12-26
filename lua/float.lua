@@ -29,7 +29,7 @@ vim.api.nvim_create_autocmd('TermResponse', {
     local code, r, g, b = ev.data.sequence:match('^\27%](1[01]);rgba?:(%x%x)%x*/(%x%x)%x*/(%x%x)')
     if not code then return end
     colors[code == '10' and 'fg' or 'bg'] = '#' .. r .. g .. b
-    vim.api.nvim_set_hl(0, 'TerminalFloat', colors)
+    vim.api.nvim_set_hl(0, 'TerminalFloat',       colors)
     vim.api.nvim_set_hl(0, 'TerminalFloatBorder', { fg = border, bg = colors.bg })
   end,
 })
@@ -38,12 +38,15 @@ local function is_visible(float) return float.win and vim.api.nvim_win_is_valid(
 
 local function show(float)
   for i, other in ipairs(floats) do
-    if other == float then table.remove(floats, i) break end
+    if other == float then
+      table.remove(floats, i)
+      break
+    end
   end
   table.insert(floats, float)
   -- read before opening: inside the float 'winhighlight' replaces this group
-  border = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false }).fg
-  float.win = vim.api.nvim_open_win(float.buf, true, layout())
+  border                             = vim.api.nvim_get_hl(0, { name = 'FloatBorder', link = false }).fg
+  float.win                          = vim.api.nvim_open_win(float.buf, true, layout())
   -- The program draws the whole window: scroll margins would shift its screen.
   vim.wo[float.win][0].scrolloff     = 0
   vim.wo[float.win][0].sidescrolloff = 0
@@ -102,8 +105,8 @@ function M.open(name, cmd, opts, on_exit)
   local cwd = opts and opts.cwd
   if show_running(name, cwd) then return end
 
-  local buf   = vim.api.nvim_create_buf(false, true)
-  local float = { name = name, cwd = cwd, buf = buf }
+  local buf             = vim.api.nvim_create_buf(false, true)
+  local float           = { name = name, cwd = cwd, buf = buf }
   vim.bo[buf].bufhidden = 'hide'
   show(float)
 
@@ -122,7 +125,10 @@ function M.open(name, cmd, opts, on_exit)
     on_exit = function()
       vim.api.nvim_del_autocmd(resize)
       for i, other in ipairs(floats) do
-        if other == float then table.remove(floats, i) break end
+        if other == float then
+          table.remove(floats, i)
+          break
+        end
       end
       if is_visible(float) then vim.api.nvim_win_close(float.win, true) end
       if vim.api.nvim_buf_is_valid(buf) then vim.api.nvim_buf_delete(buf, { force = true }) end

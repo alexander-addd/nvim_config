@@ -80,8 +80,8 @@ function M.close(which)
   local current = vim.api.nvim_get_current_buf()
   for _, buf in ipairs(listed()) do
     local hit = which == 'others' and buf ~= current
-      or which == 'left' and buf < current
-      or which == 'right' and buf > current
+        or which == 'left' and buf < current
+        or which == 'right' and buf > current
     -- :bdelete asks about unsaved changes because of 'confirm'
     if hit and not vim.b[buf].pinned then pcall(vim.cmd.bdelete, buf) end
   end

@@ -53,8 +53,8 @@ fzf.setup({
 
   files = {
     cmd = has_fd
-      and 'fd --type f --hidden --follow --exclude .git --exclude node_modules --exclude dist'
-       or 'rg --files --hidden --follow --glob "!.git" --glob "!node_modules" --glob "!dist"',
+        and 'fd --type f --hidden --follow --exclude .git --exclude node_modules --exclude dist'
+        or 'rg --files --hidden --follow --glob "!.git" --glob "!node_modules" --glob "!dist"',
   },
 
   grep = {
@@ -79,9 +79,9 @@ fzf.setup({
   },
 
   winopts = {
-    height  = 0.85,
-    width   = 0.85,
-    preview = { layout = 'flex', flip_columns = 130 },
+    height    = 0.85,
+    width     = 0.85,
+    preview   = { layout = 'flex', flip_columns = 130 },
     on_create = function(ev)
       vim.keymap.set('t', '<C-l>', focus_preview, { buf = ev.bufnr, nowait = true, desc = 'Focus the preview' })
     end,

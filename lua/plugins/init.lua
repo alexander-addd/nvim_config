@@ -11,47 +11,47 @@
 
 -- ─── Build hooks — must exist before vim.pack.add, which fires PackChanged ──
 vim.api.nvim_create_autocmd("PackChanged", {
-	group = vim.api.nvim_create_augroup("user-pack-hooks", { clear = true }),
-	callback = function(ev)
-		-- Parsers have to match the plugin's revision.
-		if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
-			if not ev.data.active then
-				vim.cmd.packadd("nvim-treesitter")
-			end
-			require("nvim-treesitter").update()
-		end
-	end,
+  group = vim.api.nvim_create_augroup("user-pack-hooks", { clear = true }),
+  callback = function(ev)
+    -- Parsers have to match the plugin's revision.
+    if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+      if not ev.data.active then
+        vim.cmd.packadd("nvim-treesitter")
+      end
+      require("nvim-treesitter").update()
+    end
+  end,
 })
 
 vim.pack.add({
-	-- ── Icons ───────────────────────────────────────────────────────────────
-	{ src = "https://github.com/nvim-mini/mini.icons" },
+  -- ── Icons ───────────────────────────────────────────────────────────────
+  { src = "https://github.com/nvim-mini/mini.icons" },
 
-	-- ── Picker & menus ──────────────────────────────────────────────────────
-	{ src = "https://github.com/ibhagwan/fzf-lua" },
-	{ src = "https://github.com/folke/which-key.nvim" },
+  -- ── Picker & menus ──────────────────────────────────────────────────────
+  { src = "https://github.com/ibhagwan/fzf-lua" },
+  { src = "https://github.com/folke/which-key.nvim" },
 
-	-- ── LSP / Mason ─────────────────────────────────────────────────────────
-	{ src = "https://github.com/mason-org/mason.nvim" },
-	-- nvim-lspconfig is shipped *only* for its per-server defaults
-	-- (filetypes / cmd / root_dir) in lsp/*.lua that vim.lsp.enable consumes.
-	{ src = "https://github.com/neovim/nvim-lspconfig" },
-	{ src = "https://github.com/DNLHC/glance.nvim" },
+  -- ── LSP / Mason ─────────────────────────────────────────────────────────
+  { src = "https://github.com/mason-org/mason.nvim" },
+  -- nvim-lspconfig is shipped *only* for its per-server defaults
+  -- (filetypes / cmd / root_dir) in lsp/*.lua that vim.lsp.enable consumes.
+  { src = "https://github.com/neovim/nvim-lspconfig" },
+  { src = "https://github.com/DNLHC/glance.nvim" },
 
-	-- ── Treesitter (parsers + queries; the engine is built in) ───────────────
-	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  -- ── Treesitter (parsers + queries; the engine is built in) ───────────────
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 
-	-- ── Editing ─────────────────────────────────────────────────────────────
-	{ src = "https://github.com/nvim-mini/mini.surround" },
-	{ src = "https://github.com/nvim-mini/mini.pairs" },
-	{ src = "https://github.com/nvim-mini/mini.files" },
-	{ src = "https://github.com/stevearc/conform.nvim" },
+  -- ── Editing ─────────────────────────────────────────────────────────────
+  { src = "https://github.com/nvim-mini/mini.surround" },
+  { src = "https://github.com/nvim-mini/mini.pairs" },
+  { src = "https://github.com/nvim-mini/mini.files" },
+  { src = "https://github.com/stevearc/conform.nvim" },
 
-	-- ── Git ─────────────────────────────────────────────────────────────────
-	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
+  -- ── Git ─────────────────────────────────────────────────────────────────
+  { src = "https://github.com/lewis6991/gitsigns.nvim" },
 
-	-- ── Zen ─────────────────────────────────────────────────────────────────
-	{ src = "https://github.com/shortcuts/no-neck-pain.nvim" },
+  -- ── Zen ─────────────────────────────────────────────────────────────────
+  { src = "https://github.com/shortcuts/no-neck-pain.nvim" },
 })
 
 -- ─── Load topic modules in a dependency-aware order ─────────────────────────

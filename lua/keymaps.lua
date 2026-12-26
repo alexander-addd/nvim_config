@@ -48,9 +48,9 @@ map('n', 'Y',     '"*yiw', { desc = 'Yank word under cursor → system clipboard
 map('x', '<C-y>', '"*y',   { desc = 'Yank selection → system clipboard' })
 
 -- ─── Visual-mode QoL ────────────────────────────────────────────────────────
-map('x', '<', '<gv',  { desc = 'Outdent and reselect' })
-map('x', '>', '>gv',  { desc = 'Indent and reselect' })
-map('x', 'p', 'P',    { desc = 'Paste without clobbering register' })
+map('x', '<', '<gv', { desc = 'Outdent and reselect' })
+map('x', '>', '>gv', { desc = 'Indent and reselect' })
+map('x', 'p', 'P',   { desc = 'Paste without clobbering register' })
 
 -- ─── Window navigation  (Ctrl + hjkl) ──────────────────────────────────────
 -- Moves to the next nvim window. At the edge, moves to the next tmux pane, or
@@ -69,9 +69,9 @@ local function navigate(key, direction)
   end
 end
 
-map('n', '<C-h>', navigate('h', 'Left'),  { desc = 'Window left'  })
-map('n', '<C-j>', navigate('j', 'Down'),  { desc = 'Window down'  })
-map('n', '<C-k>', navigate('k', 'Up'),    { desc = 'Window up'    })
+map('n', '<C-h>', navigate('h', 'Left'),  { desc = 'Window left' })
+map('n', '<C-j>', navigate('j', 'Down'),  { desc = 'Window down' })
+map('n', '<C-k>', navigate('k', 'Up'),    { desc = 'Window up' })
 map('n', '<C-l>', navigate('l', 'Right'), { desc = 'Window right' })
 
 -- ─── Terminal escape ────────────────────────────────────────────────────────

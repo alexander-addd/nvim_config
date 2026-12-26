@@ -50,8 +50,8 @@ vim.api.nvim_create_autocmd('BufReadPost', {
 
 -- ─── `q` closes utility buffers (help, qf, man, …) ──────────────────────────
 vim.api.nvim_create_autocmd('FileType', {
-  group   = group('q-to-close'),
-  pattern = { 'help', 'qf', 'man', 'checkhealth' },
+  group    = group('q-to-close'),
+  pattern  = { 'help', 'qf', 'man', 'checkhealth' },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     vim.keymap.set('n', 'q', '<cmd>close<cr>', { buf = ev.buf, silent = true })
@@ -60,10 +60,10 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- ─── Strip trailing whitespace on save for code files ───────────────────────
 vim.api.nvim_create_autocmd('BufWritePre', {
-  group   = group('strip-trailing'),
-  pattern = { '*.lua', '*.go', '*.ts', '*.tsx', '*.js', '*.jsx',
-              '*.py', '*.c', '*.cpp', '*.h', '*.json', '*.jsonc',
-              '*.yml', '*.yaml', '*.md' },
+  group    = group('strip-trailing'),
+  pattern  = { '*.lua', '*.go', '*.ts', '*.tsx', '*.js', '*.jsx',
+    '*.py', '*.c', '*.cpp', '*.h', '*.json', '*.jsonc',
+    '*.yml', '*.yaml', '*.md' },
   callback = function()
     if vim.g.disable_autoformat then return end
     local view = vim.fn.winsaveview()

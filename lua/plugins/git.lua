@@ -3,7 +3,7 @@
 -- ============================================================================
 
 require('gitsigns').setup({
-  signs = {
+  signs              = {
     add          = { text = '▎' },
     change       = { text = '▎' },
     delete       = { text = '▁' },               -- below this line
@@ -23,12 +23,16 @@ require('gitsigns').setup({
 
     -- [c / ]c  →  prev / next hunk
     m('n', ']c', function()
-      if vim.wo.diff then vim.cmd.normal({ ']c', bang = true }); return end
+      if vim.wo.diff then
+        vim.cmd.normal({ ']c', bang = true }); return
+      end
       gs.nav_hunk('next')
     end, 'Next git change')
 
     m('n', '[c', function()
-      if vim.wo.diff then vim.cmd.normal({ '[c', bang = true }); return end
+      if vim.wo.diff then
+        vim.cmd.normal({ '[c', bang = true }); return
+      end
       gs.nav_hunk('prev')
     end, 'Prev git change')
 

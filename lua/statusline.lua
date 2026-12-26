@@ -7,10 +7,17 @@ local M = {}
 
 -- mode → { label, suffix of the StatusMode* highlight in the colorscheme }
 local modes = {
-  n = { 'NORMAL', 'Normal' }, i = { 'INSERT', 'Insert' }, c = { 'COMMAND', 'Command' },
-  v = { 'VISUAL', 'Visual' }, V = { 'V-LINE', 'Visual' }, ['\22'] = { 'V-BLOCK', 'Visual' },
-  s = { 'SELECT', 'Visual' }, S = { 'S-LINE', 'Visual' }, ['\19'] = { 'S-BLOCK', 'Visual' },
-  R = { 'REPLACE', 'Replace' }, t = { 'TERMINAL', 'Insert' },
+  n = { 'NORMAL', 'Normal' },
+  i = { 'INSERT', 'Insert' },
+  c = { 'COMMAND', 'Command' },
+  v = { 'VISUAL', 'Visual' },
+  V = { 'V-LINE', 'Visual' },
+  ['\22'] = { 'V-BLOCK', 'Visual' },
+  s = { 'SELECT', 'Visual' },
+  S = { 'S-LINE', 'Visual' },
+  ['\19'] = { 'S-BLOCK', 'Visual' },
+  R = { 'REPLACE', 'Replace' },
+  t = { 'TERMINAL', 'Insert' },
 }
 
 local function git()

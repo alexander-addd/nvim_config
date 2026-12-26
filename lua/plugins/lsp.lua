@@ -9,19 +9,19 @@ require('mason').setup({})
 -- To add one: server name (:h lspconfig-all) = Mason package (:Mason), or false
 -- when the binary comes from elsewhere. Then :restart.
 local servers = {
-  tsc      = 'tsc',                            -- TypeScript 7 (native); prefers the project's own when it is 7+
-  eslint   = 'eslint-lsp',
-  gopls    = 'gopls',
-  clangd   = 'clangd',
+  tsc           = 'tsc',                            -- TypeScript 7 (native); prefers the project's own when it is 7+
+  eslint        = 'eslint-lsp',
+  gopls         = 'gopls',
+  clangd        = 'clangd',
   rust_analyzer = 'rust-analyzer',
   roslyn_ls     = 'roslyn-language-server',    -- C#; needs the .NET SDK
-  lua_ls   = 'lua-language-server',
-  jsonls   = 'json-lsp',
-  yamlls   = 'yaml-language-server',
-  html     = 'html-lsp',
-  cssls    = 'css-lsp',
-  bashls   = 'bash-language-server',
-  marksman = 'marksman',
+  lua_ls        = 'lua-language-server',
+  jsonls        = 'json-lsp',
+  yamlls        = 'yaml-language-server',
+  html          = 'html-lsp',
+  cssls         = 'css-lsp',
+  bashls        = 'bash-language-server',
+  marksman      = 'marksman',
 }
 
 -- ─── Mason: the servers above plus formatters and tools ─────────────────────
@@ -69,10 +69,10 @@ vim.lsp.config('gopls', {
       analyses    = { unusedparams = true },
       staticcheck = true,
       hints       = {
-        assignVariableTypes  = true,
-        parameterNames       = true,
-        rangeVariableTypes   = true,
-        compositeLiteralTypes= true,
+        assignVariableTypes   = true,
+        parameterNames        = true,
+        rangeVariableTypes    = true,
+        compositeLiteralTypes = true,
       },
     },
   },
@@ -99,10 +99,10 @@ vim.diagnostic.config({
   underline        = true,
   update_in_insert = false,
   severity_sort    = true,
-  signs = false,                                 -- they would cover the git signs
-  float = { source = true },
+  signs            = false,                                 -- they would cover the git signs
+  float            = { source = true },
   -- [d / ]d are built in; this makes them open the message too
-  jump = {
+  jump             = {
     on_jump = function(_, buf) vim.diagnostic.open_float({ bufnr = buf, scope = 'cursor', focus = false }) end,
   },
 })
@@ -135,23 +135,23 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     -- K (hover) is a built-in default. One result: jump. Several: pick from a list.
-    m('gd', peek_or('definitions', fzf.lsp_definitions),     'Go to definition')
+    m('gd', peek_or('definitions', fzf.lsp_definitions),                                    'Go to definition')
     m('gD', function() fzf.lsp_definitions({ jump1_action = fzf.actions.file_vsplit }) end, 'Open definition aside')
-    m('gr', peek_or('references', fzf.lsp_references),       'References')
-    m('gR', function() vim.lsp.buf.references() end,         'References → quickfix (]q / [q)')
-    m('gI', peek_or('implementations', fzf.lsp_implementations), 'Implementation')
-    m('gH', fzf.lsp_incoming_calls,                          'Incoming call hierarchy')
+    m('gr', peek_or('references', fzf.lsp_references),                                      'References')
+    m('gR', function() vim.lsp.buf.references() end,                                        'References → quickfix (]q / [q)')
+    m('gI', peek_or('implementations', fzf.lsp_implementations),                            'Implementation')
+    m('gH', fzf.lsp_incoming_calls,                                                         'Incoming call hierarchy')
     m('gs', function()
       vim.cmd.startinsert()
       vim.schedule(vim.lsp.completion.get)
     end, 'Trigger suggestions')
 
     -- Peek: inside the current window, even for a single result (lua/plugins/peek.lua)
-    m('gpd', '<cmd>Glance definitions<cr>',                  'Peek definition')
-    m('gpr', '<cmd>Glance references<cr>',                   'Peek references')
-    m('gpt', '<cmd>Glance type_definitions<cr>',             'Peek type definition')
-    m('gpi', '<cmd>Glance implementations<cr>',              'Peek implementation')
-    m('gph', fzf.lsp_incoming_calls,                         'Peek call hierarchy')
+    m('gpd', '<cmd>Glance definitions<cr>',      'Peek definition')
+    m('gpr', '<cmd>Glance references<cr>',       'Peek references')
+    m('gpt', '<cmd>Glance type_definitions<cr>', 'Peek type definition')
+    m('gpi', '<cmd>Glance implementations<cr>',  'Peek implementation')
+    m('gph', fzf.lsp_incoming_calls,             'Peek call hierarchy')
 
     -- Inlay hints intentionally NOT enabled — they clutter `require(name: ...)`
     -- calls and array literals (`[01]`, `[02]`, …) in Lua. Re-enable with
