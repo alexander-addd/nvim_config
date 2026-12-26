@@ -6,8 +6,8 @@ require('gitsigns').setup({
   signs = {
     add          = { text = '▎' },
     change       = { text = '▎' },
-    delete       = { text = '' },
-    topdelete    = { text = '' },
+    delete       = { text = '▁' },               -- below this line
+    topdelete    = { text = '▔' },               -- above the first line
     changedelete = { text = '▎' },
     untracked    = { text = '▎' },
   },
