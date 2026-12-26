@@ -73,8 +73,8 @@ vim.lsp` should show the matching server attached.
 | --------------------- | -------------------------------------------------------------- |
 | `gd` / `gD`           | Definition / in a split                                        |
 | `gr` / `gR`           | References: picker / quickfix (`]q` `[q` to walk)              |
-| `gI` / `gt` / `gH`    | Implementation / type definition / incoming calls              |
-| `gpd` `gpr` `gpt` `gpi` | Peek inside the window, grouped by file (glance.nvim). List: `J` / `K` next / previous file, `<Tab>` / `<S-Tab>` next / previous result, `l` / `h` unfold / fold. `<C-l>` list ↔ code, `<CR>` open, `q` close. `gd` `gr` `gt` `gI` in the code show their result in the same peek |
+| `gI` / `gH`           | Implementation / incoming calls                                |
+| `gpd` `gpr` `gpt` `gpi` | Peek inside the window, grouped by file (glance.nvim). List: `J` / `K` next / previous file, `<Tab>` / `<S-Tab>` next / previous result, `l` / `h` unfold / fold. `<C-l>` list ↔ code, `<CR>` open, `q` close. `gd` `gr` `gI` in the code show their result in the same peek |
 | `gph`                 | Peek incoming calls (picker)                                   |
 | `<C-l>` in any picker | Move into the preview: `<C-l>` back to the list, `<CR>` open the file at the cursor, `q` close |
 | `K`                   | Hover                                                          |

@@ -147,7 +147,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
     m('gr', peek_or('references', fzf.lsp_references),       'References')
     m('gR', function() vim.lsp.buf.references() end,         'References → quickfix (]q / [q)')
     m('gI', peek_or('implementations', fzf.lsp_implementations), 'Implementation')
-    m('gt', peek_or('type_definitions', fzf.lsp_typedefs),   'Type definition')
     m('gH', fzf.lsp_incoming_calls,                          'Incoming call hierarchy')
     m('gs', function()
       vim.cmd.startinsert()
