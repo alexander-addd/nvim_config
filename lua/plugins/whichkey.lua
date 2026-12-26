@@ -187,6 +187,7 @@ wk.add({
 	{ "<leader>jj", "<cmd>belowright 15split | terminal<cr>", desc = "Terminal below" },
 	{ "<leader>jo", "<cmd>tabnew | terminal<cr>", desc = "Terminal in a tab" },
 	{ "<leader>jO", "<cmd>vsplit | terminal<cr>", desc = "Terminal on the right" },
+	{ "<leader>jl", float.list, desc = "Running floats (lazygit, yazi, review)" },
 
 	-- ── g  Git ────────────────────────────────────────────────────────────
 	{ "<leader>g", group = "Git" },

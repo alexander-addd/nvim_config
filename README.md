@@ -59,7 +59,7 @@ vim.lsp` should show the matching server attached.
 | `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `o` all pickers. In visual mode `f` searches the selection |
 | `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
 | `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
-| `j …`            | Terminal: `j` below, `o` tab, `O` right                            |
+| `j …`            | Terminal: `j` below, `o` tab, `O` right, `l` list of running floats |
 | `g …`            | Git: `g` lazygit, `r` review changes, `q` changed files in quickfix (`Q` every hunk), `C` diff file, `c` commits, `h` file history, `a` blame file, `s` stage / unstage hunk, `d` discard, `p` preview |
 | `c …`            | Code: `a` action, `r` rename, `o` organize imports, `f` format     |
 | `x …`            | Errors: `j` list, `l` inline (`]d` / `[d` jump between them)       |
@@ -88,6 +88,7 @@ lines, `<leader>gC` toggles the old version of the whole file next to it.
 **In a separate window.** `<leader>gr` shows every changed file before / after; `<CR>` on a commit in `<leader>gc`
 shows that commit the same way. `]q` / `[q` switch files, `]c` / `[c` changes, `:qa` closes.
 `<C-\>` hides the window and shows it again; it works for lazygit and yazi too.
+`<leader>jl` lists the hidden ones.
 Save edits before hiding a review: quitting Neovim also ends hidden programs, without asking.
 Untracked files are not included; lazygit (`<leader>gg`) lists them.
 

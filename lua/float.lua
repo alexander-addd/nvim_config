@@ -17,7 +17,7 @@ local function layout()
   }
 end
 
--- Running programs, the last shown one at the end: { key, buf, win }
+-- Running programs, the last shown one at the end: { name, cwd, buf, win }
 local floats = {}
 
 local function is_visible(float) return float.win and vim.api.nvim_win_is_valid(float.win) end
@@ -34,6 +34,17 @@ local function show(float)
   vim.fn.winrestview({ leftcol = 0 })
 end
 
+-- Shows a hidden program again; returns nil when it is not running.
+local function show_running(name, cwd)
+  for _, float in ipairs(floats) do
+    if float.name == name and float.cwd == cwd and not is_visible(float) then
+      show(float)
+      vim.cmd.startinsert()
+      return float
+    end
+  end
+end
+
 -- <C-\>: hides the float while its program keeps running, or shows the last one.
 function M.toggle()
   local float = floats[#floats]
@@ -47,19 +58,34 @@ function M.toggle()
   end
 end
 
--- Runs `cmd` in a float, closes it when the program exits, then calls on_exit.
--- The same command that is still running, but hidden, is shown again instead.
-function M.open(cmd, opts, on_exit)
-  local key = table.concat(cmd, ' ') .. (opts and opts.cwd or '')
-  for _, float in ipairs(floats) do
-    if float.key == key and not is_visible(float) then
-      show(float)
-      return vim.cmd.startinsert()
-    end
+-- Picker of the running programs, the last shown one first.
+function M.list()
+  if #floats == 0 then return vim.notify('Nothing is running in a float') end
+  local labels, by_label = {}, {}
+  for i = #floats, 1, -1 do
+    local float = floats[i]
+    local label = float.name .. (float.cwd and '  ' .. vim.fn.fnamemodify(float.cwd, ':~') or '')
+    labels[#labels + 1], by_label[label] = label, float
   end
+  require('fzf-lua').fzf_exec(labels, {
+    winopts = { title = ' Running ', height = 0.3, width = 0.5 },
+    actions = {
+      ['enter'] = function(selected)
+        local float = by_label[selected[1]]
+        if float then show_running(float.name, float.cwd) end
+      end,
+    },
+  })
+end
+
+-- Runs `cmd` in a float, closes it when the program exits, then calls on_exit.
+-- A hidden program with the same name and cwd is shown again instead.
+function M.open(name, cmd, opts, on_exit)
+  local cwd = opts and opts.cwd
+  if show_running(name, cwd) then return end
 
   local buf   = vim.api.nvim_create_buf(false, true)
-  local float = { key = key, buf = buf }
+  local float = { name = name, cwd = cwd, buf = buf }
   vim.bo[buf].bufhidden = 'hide'
   show(float)
 
@@ -88,7 +114,7 @@ function M.open(cmd, opts, on_exit)
 end
 
 function M.lazygit()
-  M.open({ 'lazygit' }, { cwd = vim.fs.root(0, '.git') or vim.fn.getcwd() })
+  M.open('lazygit', { 'lazygit' }, { cwd = vim.fs.root(0, '.git') or vim.fn.getcwd() })
 end
 
 -- Before / after of every changed file: `git difftool -d`, which runs the
@@ -105,16 +131,23 @@ function M.review(rev)
   local diff = vim.system(vim.list_extend({ 'git', 'diff', '--quiet' }, range), { cwd = cwd }):wait()
   if diff.code == 0 then return vim.notify('No changes in tracked files') end
   if diff.code ~= 1 then return vim.notify(diff.stderr, vim.log.levels.ERROR) end
-  M.open(vim.list_extend({ 'git', 'difftool', '-d' }, range), { cwd = cwd })
+  local name = rev and 'review of ' .. rev or 'review of uncommitted changes'
+  M.open(name, vim.list_extend({ 'git', 'difftool', '-d' }, range), { cwd = cwd })
 end
 
 local last_dir
+local yazi_id = tostring(vim.uv.os_getpid())     -- lets `ya` talk to our yazi
 
--- path: file to hover or directory to open; defaults to the last visited one
+-- path: file to hover or directory to open; defaults to the last visited one.
+-- A hidden yazi comes back as it was, or moves to `path`.
 function M.yazi(path)
+  if show_running('yazi') then
+    if path and path ~= '' then vim.system({ 'ya', 'emit-to', yazi_id, 'reveal', path }) end
+    return
+  end
   local chosen, cwd = vim.fn.tempname(), vim.fn.tempname()
   if not path or path == '' then path = last_dir or vim.fn.getcwd() end
-  M.open({ 'yazi', path, '--chooser-file=' .. chosen, '--cwd-file=' .. cwd }, {}, function()
+  M.open('yazi', { 'yazi', path, '--client-id=' .. yazi_id, '--chooser-file=' .. chosen, '--cwd-file=' .. cwd }, {}, function()
     if vim.fn.filereadable(cwd) == 1 then last_dir = vim.fn.readfile(cwd)[1] end
     if vim.fn.filereadable(chosen) == 0 then return end
     for _, file in ipairs(vim.fn.readfile(chosen)) do
