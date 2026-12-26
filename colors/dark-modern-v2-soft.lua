@@ -61,6 +61,7 @@ local function blend(color, alpha, under)
 end
 
 local dim    = blend('#838485', 0.30)            -- indent guides
+local frame  = blend(c.cursor, 0.50, c.widget)   -- dark green border of the floats
 local groups = {
   -- ─── Editor ───────────────────────────────────────────────────────────────
   Normal       = { fg = c.fg, bg = c.bg },
@@ -90,7 +91,7 @@ local groups = {
 
   -- ─── Floats, menus, bars ──────────────────────────────────────────────────
   NormalFloat     = { fg = c.ui, bg = c.widget },
-  FloatBorder     = { fg = dim, bg = c.widget },
+  FloatBorder     = { fg = frame, bg = c.widget },
   FloatTitle      = { fg = c.ui, bg = c.widget, bold = true },
   FloatFooter     = { fg = c.muted, bg = c.widget },
   Pmenu           = { fg = c.ui, bg = c.widget },
@@ -278,7 +279,7 @@ local groups = {
   GlanceWinBarFilename      = { fg = c.fg, bg = c.border },
   GlanceWinBarFilepath      = { fg = c.muted, bg = c.border },
   GlanceWinBarTitle         = { fg = c.fg, bg = c.border },
-  GlanceBorderTop           = { fg = dim, bg = c.border },
+  GlanceBorderTop           = { link = 'FloatBorder' },
 }
 
 for name, hl in pairs(groups) do

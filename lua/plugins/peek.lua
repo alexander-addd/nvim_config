@@ -55,6 +55,7 @@ end
 
 glance.setup({
   height           = 20,
+  border           = { enable = true, top_char = '─', bottom_char = '─' },   -- glance has no side borders
   preview_win_opts = { cursorline = true, number = true, relativenumber = true, wrap = false },
   folds            = { fold_closed = icons.fold_closed, fold_open = icons.fold_open, folded = true },
   mappings         = { list = list, preview = preview },
