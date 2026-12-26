@@ -21,7 +21,10 @@ require('mini.files').setup({
     trim_left   = '<',
     trim_right  = '>',
   },
-  options = { use_as_default_explorer = false },
+  options = {
+    use_as_default_explorer = false,
+    permanent_delete        = false,           -- to ~/.local/share/nvim/mini.files/trash
+  },
   windows = { preview = true, width_focus = 30, width_preview = 50 },
 })
 
@@ -30,7 +33,19 @@ require('mini.files').setup({
 vim.api.nvim_create_autocmd('User', {
   pattern  = 'MiniFilesBufferCreate',
   callback = function(args)
+    local buf = args.data.buf_id
     vim.keymap.set('n', '<CR>', function() require('mini.files').go_in() end,
-      { buf = args.data.buf_id, desc = 'mini.files: open' })
+      { buf = buf, desc = 'mini.files: open' })
+    -- :w applies the changes, same as =
+    vim.bo[buf].buftype = 'acwrite'
+    vim.api.nvim_create_autocmd('BufWriteCmd', {
+      buffer   = buf,
+      callback = function() require('mini.files').synchronize() end,
+    })
   end,
+})
+-- Listing a directory is not an edit: without this :qa would ask to save it.
+vim.api.nvim_create_autocmd('User', {
+  pattern  = 'MiniFilesBufferUpdate',
+  callback = function(args) vim.bo[args.data.buf_id].modified = false end,
 })
