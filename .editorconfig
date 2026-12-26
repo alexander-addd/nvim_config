@@ -1,0 +1,22 @@
+root = true
+
+# Rules of the formatter in lua-language-server (EmmyLuaCodeStyle):
+# https://github.com/CppCXY/EmmyLuaCodeStyle/blob/master/docs/format_config_EN.md
+[*.lua]
+indent_style = space
+indent_size = 2
+max_line_length = unset
+quote_style = none
+trailing_table_separator = keep
+space_before_inline_comment = keep
+
+# columns: a blank line starts a new block
+align_continuous_line_space = 1
+align_continuous_assign_statement = true
+align_continuous_rect_table_field = true
+align_continuous_similar_call_args = true
+align_continuous_inline_comment = true
+align_array_table = true
+align_call_args = false
+align_function_params = false
+align_if_branch = false
