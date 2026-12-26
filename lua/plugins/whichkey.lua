@@ -153,7 +153,7 @@ wk.add({
 
 	-- ── b  Buffers ────────────────────────────────────────────────────────
 	{ "<leader>b", group = "Buffers" },
-	{ "<leader>bd", "<cmd>bdelete<cr>", desc = "Close buffer" },
+	{ "<leader>bk", "<cmd>bdelete<cr>", desc = "Close buffer" },
 	{
 		"<leader>bo",
 		function()

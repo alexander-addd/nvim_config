@@ -58,7 +58,7 @@ vim.lsp` should show the matching server attached.
 | `E` / `R`        | Yazi: last directory / current file                                |
 | `z`              | Zen mode                                                           |
 | `f …`            | Find: `f` in files (`text -- *.ts` filters by glob), `k` resume, `r` recent files, `q` quickfix lists, `h` help, `o` all pickers. In visual mode `f` searches the selection |
-| `b …`            | Buffers: `d` close, `o` `r` `l` close others / right / left, `p` pin |
+| `b …`            | Buffers: `k` close, `o` `r` `l` close others / right / left, `p` pin |
 | `F …`            | File: `n` new, `r` rename or move, `d` delete, `c` copy path        |
 | `j …`            | Terminal: `j` floating terminal (`<C-\>` hides and shows it), `l` list of running floats |
 | `g …`            | Git: `g` lazygit, `r` review changes, `q` changed files in quickfix (`Q` every hunk), `C` diff file, `c` commits, `h` file history, `a` blame file, `s` stage / unstage hunk, `d` discard, `p` preview |
