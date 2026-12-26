@@ -78,10 +78,6 @@ local function delete_file()
   vim.cmd("bdelete!")
 end
 
-local function open_trash()
-  vim.ui.open(vim.fn.expand("~/.Trash"))
-end
-
 local function copy_relative_path()
   local path = vim.fn.expand("%:.")
   vim.fn.setreg("+", path)
@@ -195,7 +191,6 @@ wk.add({
   { "<leader>Fr", rename_file,                  desc = "Rename / move file" },
   { "<leader>Fd", delete_file,                  desc = "Delete file (to trash)" },
   { "<leader>Fc", copy_relative_path,           desc = "Copy relative path" },
-  { "<leader>Ft", open_trash,                   desc = "Open trash in Finder" },
 
   -- ── j  Terminal ───────────────────────────────────────────────────────
   { "<leader>j",  group = "Terminal" },
